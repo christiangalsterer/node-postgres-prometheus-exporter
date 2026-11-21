@@ -1,5 +1,6 @@
 import love from 'eslint-config-love'
 import tseslint from 'typescript-eslint'
+import importPlugin from 'eslint-plugin-import'
 import simpleImportSortPlugin from 'eslint-plugin-simple-import-sort'
 import jest from 'eslint-plugin-jest'
 
@@ -23,6 +24,7 @@ export default tseslint.config(
   {
     plugins: {
       jest,
+      import: importPlugin,
       'simple-import-sort': simpleImportSortPlugin,
       tseslint
     },
@@ -56,6 +58,7 @@ export default tseslint.config(
     rules: {
       // you should turn the original rule off *only* for test files
       '@typescript-eslint/no-magic-numbers': 'off',
+      '@typescript-eslint/no-unsafe-class-instance-assignment': 'off',
       '@typescript-eslint/unbound-method': 'off',
       '@eslint-community/eslint-comments/require-description': 'off',
       'jest/expect-expect': 'error',
